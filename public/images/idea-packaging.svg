@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img">
+<defs>
+<linearGradient id="bgideapackaging" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6E7F5F" /><stop offset="1" stop-color="#475440" /></linearGradient>
+<pattern id="dotsideapackaging" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#ffffff" opacity="0.12" /></pattern>
+<filter id="grainideapackaging"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#bgideapackaging)" />
+<rect width="1200" height="800" fill="url(#dotsideapackaging)" />
+<path d="M0 610c220-120 360 90 620 0s380-120 580-10v200H0Z" fill="#C6D1B0" opacity="0.2" />
+<circle cx="960" cy="180" r="250" fill="#ffffff" opacity="0.07" />
+<circle cx="960" cy="180" r="250" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" />
+<g transform="translate(820 60) scale(10)" fill="none" stroke="#F6F0DD" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></g>
+<g stroke="#F6F0DD" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"><path d="M96 640h240" /><path d="M96 672h150" /></g>
+<circle cx="96" cy="720" r="5" fill="#F6F0DD" opacity="0.5" />
+<rect width="1200" height="800" filter="url(#grainideapackaging)" opacity="0.05" />
+</svg>

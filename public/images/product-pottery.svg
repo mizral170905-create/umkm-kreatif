@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img">
+<defs>
+<linearGradient id="bgproductpottery" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#C47A57" /><stop offset="1" stop-color="#8D4C33" /></linearGradient>
+<radialGradient id="glowproductpottery" cx="0.5" cy="0.35" r="0.7"><stop stop-color="#ffffff" stop-opacity="0.22" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" /></radialGradient>
+<pattern id="dotsproductpottery" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#ffffff" opacity="0.13" /></pattern>
+<filter id="grainproductpottery"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#bgproductpottery)" />
+<rect width="800" height="1000" fill="url(#dotsproductpottery)" />
+
+
+<path d="M0 720c160-90 260 80 420 10s250-110 380-20v290H0Z" fill="#E8B697" opacity="0.16" />
+
+<rect width="800" height="1000" fill="url(#glowproductpottery)" />
+<circle cx="400" cy="462" r="212" fill="#ffffff" opacity="0.07" />
+<circle cx="400" cy="462" r="212" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" />
+<g transform="translate(268 330) scale(11)" fill="none" stroke="#FBEDE2" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8" /><path d="M5 8h14" /><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" /><path d="m12 8 1-6h2" /></g>
+<g stroke="#FBEDE2" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"><path d="M300 760h200" /><path d="M330 786h140" /></g>
+<circle cx="400" cy="830" r="6" fill="#FBEDE2" opacity="0.65" />
+<circle cx="370" cy="830" r="3" fill="#FBEDE2" opacity="0.4" />
+<circle cx="430" cy="830" r="3" fill="#FBEDE2" opacity="0.4" />
+<rect width="800" height="1000" filter="url(#grainproductpottery)" opacity="0.045" />
+</svg>

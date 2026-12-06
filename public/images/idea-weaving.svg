@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img">
+<defs>
+<linearGradient id="bgideaweaving" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3D5B57" /><stop offset="1" stop-color="#223B38" /></linearGradient>
+<pattern id="dotsideaweaving" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#ffffff" opacity="0.12" /></pattern>
+<filter id="grainideaweaving"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#bgideaweaving)" />
+<rect width="1200" height="800" fill="url(#dotsideaweaving)" />
+<path d="M0 610c220-120 360 90 620 0s380-120 580-10v200H0Z" fill="#B9C9B8" opacity="0.2" />
+<circle cx="960" cy="180" r="250" fill="#ffffff" opacity="0.07" />
+<circle cx="960" cy="180" r="250" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" />
+<g transform="translate(820 60) scale(10)" fill="none" stroke="#F1EBD8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></g>
+<g stroke="#F1EBD8" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"><path d="M96 640h240" /><path d="M96 672h150" /></g>
+<circle cx="96" cy="720" r="5" fill="#F1EBD8" opacity="0.5" />
+<rect width="1200" height="800" filter="url(#grainideaweaving)" opacity="0.05" />
+</svg>

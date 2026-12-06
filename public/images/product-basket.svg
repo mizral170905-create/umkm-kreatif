@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img">
+<defs>
+<linearGradient id="bgproductbasket" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#B78B4E" /><stop offset="1" stop-color="#87612D" /></linearGradient>
+<radialGradient id="glowproductbasket" cx="0.5" cy="0.35" r="0.7"><stop stop-color="#ffffff" stop-opacity="0.22" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" /></radialGradient>
+<pattern id="dotsproductbasket" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#ffffff" opacity="0.13" /></pattern>
+<filter id="grainproductbasket"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#bgproductbasket)" />
+<rect width="800" height="1000" fill="url(#dotsproductbasket)" />
+
+
+
+<g stroke="#E5C48E" opacity="0.16" stroke-width="1"><path d="M80 120V880" /><path d="M160 120V880" /><path d="M240 120V880" /><path d="M320 120V880" /><path d="M400 120V880" /><path d="M480 120V880" /><path d="M560 120V880" /><path d="M640 120V880" /><path d="M720 120V880" /><path d="M80 120H720" /><path d="M80 204H720" /><path d="M80 288H720" /><path d="M80 372H720" /><path d="M80 456H720" /><path d="M80 540H720" /><path d="M80 624H720" /><path d="M80 708H720" /><path d="M80 792H720" /><path d="M80 876H720" /></g>
+<rect width="800" height="1000" fill="url(#glowproductbasket)" />
+<circle cx="400" cy="462" r="212" fill="#ffffff" opacity="0.07" />
+<circle cx="400" cy="462" r="212" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" />
+<g transform="translate(268 330) scale(11)" fill="none" stroke="#FFF3DE" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"><path d="m15 11-1 9" /><path d="m19 11-4-7" /><path d="M2 11h20" /><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /><path d="M4.5 15.5h15" /><path d="m5 11 4-7" /><path d="m9 11 1 9" /></g>
+<g stroke="#FFF3DE" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"><path d="M300 760h200" /><path d="M330 786h140" /></g>
+<circle cx="400" cy="830" r="6" fill="#FFF3DE" opacity="0.65" />
+<circle cx="370" cy="830" r="3" fill="#FFF3DE" opacity="0.4" />
+<circle cx="430" cy="830" r="3" fill="#FFF3DE" opacity="0.4" />
+<rect width="800" height="1000" filter="url(#grainproductbasket)" opacity="0.045" />
+</svg>
