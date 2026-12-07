@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
@@ -26,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @property-read int $products_count
  * @property-read string $initials
  */
-#[Fillable(['name', 'slug', 'city', 'province', 'tagline', 'story', 'phone', 'instagram', 'is_verified', 'followers', 'joined_at'])]
+#[Fillable(['user_id', 'name', 'slug', 'city', 'province', 'tagline', 'story', 'phone', 'instagram', 'is_verified', 'followers', 'joined_at'])]
 class Seller extends Model
 {
     /** @use HasFactory<SellerFactory> */
@@ -42,6 +43,14 @@ class Seller extends Model
             'followers' => 'integer',
             'joined_at' => 'date',
         ];
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     /**

@@ -8,7 +8,7 @@ import { initializeFlashToast } from '@/lib/flashToast';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
-const publicPages = ['home', 'about'];
+const publicPages = ['home', 'about', 'favorites'];
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -20,6 +20,7 @@ void createInertiaApp({
             case name.startsWith('products/'):
             case name.startsWith('ideas/'):
             case name.startsWith('sellers/'):
+            case name.startsWith('favorites/'):
                 return PublicLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;

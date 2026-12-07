@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { MapPin, Star } from '@lucide/vue';
-import { computed } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { Heart, MapPin, Star } from '@lucide/vue';
+import { computed, ref } from 'vue';
+import { cn } from '@/lib/utils';
 import { formatNumber, formatRupiah } from '@/lib/format';
-import { show as productShow } from '@/routes/products';
-import type { Product } from '@/types';
+import { favorite, show as productShow } from '@/routes/products';
+import type { Auth, Product } from '@/types';
 
 const props = defineProps<{ product: Product }>();
 
@@ -17,6 +18,32 @@ const discount = computed(() => {
         (1 - props.product.price / props.product.compare_price) * 100,
     );
 });
+
+const page = usePage<{ auth: Auth }>();
+const user = computed(() => page.props.auth.user);
+const favorited = ref(false);
+const loading = ref(false);
+
+function toggleFavorite(): void {
+    if (!user.value) {
+        return;
+    }
+
+    loading.value = true;
+    router.post(
+        favorite.url({ product: props.product.id }),
+        {},
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                favorited.value = !favorited.value;
+            },
+            onFinish: () => {
+                loading.value = false;
+            },
+        },
+    );
+}
 </script>
 
 <template>
@@ -56,6 +83,21 @@ const discount = computed(() => {
                 </span>
             </div>
         </Link>
+
+        <button
+            v-if="user"
+            type="button"
+            class="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-cream/85 backdrop-blur transition hover:bg-cream"
+            :class="cn(
+                'text-terracotta',
+                favorited && 'bg-terracotta text-cream',
+            )"
+            :aria-label="favorited ? 'Hapus dari favorit' : 'Simpan ke favorit'"
+            :disabled="loading"
+            @click="toggleFavorite"
+        >
+            <Heart class="size-4" :fill="favorited ? 'currentColor' : 'none'" />
+        </button>
 
         <div class="flex flex-1 flex-col p-4.5">
             <p

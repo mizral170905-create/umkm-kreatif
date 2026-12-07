@@ -14,56 +14,42 @@ import PasskeyVerify from '@/components/PasskeyVerify.vue';
 
 defineOptions({
     layout: {
-        title: 'Confirm password',
-        description:
-            'This is a secure area of the application. Please confirm your password before continuing.',
+        title: 'Konfirmasi kata sandi',
+        description: 'Ini area aman. Konfirmasikan kata sandi dulu sebelum melanjutkan.',
     },
 });
 </script>
 
 <template>
-    <Head title="Confirm password" />
+    <Head title="Konfirmasi kata sandi" />
 
     <PasskeyVerify
-        :routes="{
-            options: confirmOptions(),
-            submit: confirmStore(),
-        }"
-        label="Confirm with passkey"
-        loading-label="Confirming..."
-        separator="Or confirm with password"
+        :routes="{ options: confirmOptions(), submit: confirmStore() }"
+        label="Konfirmasi dengan passkey"
+        loading-label="Mengonfirmasi..."
+        separator="Atau konfirmasi dengan kata sandi"
     />
 
-    <Form
-        v-bind="store.form()"
-        reset-on-success
-        v-slot="{ errors, processing }"
-    >
-        <div class="space-y-6">
+    <Form v-bind="store.form()" reset-on-success v-slot="{ errors, processing }">
+        <div class="space-y-5">
             <div class="grid gap-2">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password" class="text-[13px] font-medium text-ink/75">Kata sandi</Label>
                 <PasswordInput
                     id="password"
                     name="password"
-                    class="mt-1 block w-full"
+                    class="h-12 rounded-xl border-ink/12 bg-cream/40"
                     required
                     autocomplete="current-password"
-                    autofocus
+                    v-focus
+                    placeholder="Kata sandi"
                 />
-
                 <InputError :message="errors.password" />
             </div>
 
-            <div class="flex items-center">
-                <Button
-                    class="w-full"
-                    :disabled="processing"
-                    data-test="confirm-password-button"
-                >
-                    <Spinner v-if="processing" />
-                    Confirm password
-                </Button>
-            </div>
+            <Button class="h-12 w-full rounded-full bg-forest text-[14px] font-medium text-cream hover:bg-forest-light" :disabled="processing" data-test="confirm-password-button">
+                <Spinner v-if="processing" />
+                Konfirmasi
+            </Button>
         </div>
     </Form>
 </template>

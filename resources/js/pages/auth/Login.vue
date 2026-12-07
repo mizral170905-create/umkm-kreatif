@@ -15,8 +15,8 @@ import PasskeyVerify from '@/components/PasskeyVerify.vue';
 
 defineOptions({
     layout: {
-        title: 'Log in to your account',
-        description: 'Enter your email and password below to log in',
+        title: 'Masuk ke akunmu',
+        description: 'Senang melihatmu lagi. Masuk untuk berbagi ide dan mengelola cerita UMKM-mu.',
     },
 });
 
@@ -27,11 +27,11 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Log in" />
+    <Head title="Masuk" />
 
     <div
         v-if="status"
-        class="mb-4 text-center text-sm font-medium text-green-600"
+        class="mb-5 rounded-2xl border border-forest/12 bg-forest/[0.04] px-4 py-3 text-center text-[13px] font-medium text-forest"
     >
         {{ status }}
     </div>
@@ -42,11 +42,11 @@ defineProps<{
         v-bind="store.form()"
         :reset-on-success="['password']"
         v-slot="{ errors, processing }"
-        class="flex flex-col gap-6"
+        class="flex flex-col gap-5"
     >
-        <div class="grid gap-6">
+        <div class="grid gap-5">
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email" class="text-[13px] font-medium text-ink/75">Alamat email</Label>
                 <Input
                     id="email"
                     type="email"
@@ -55,21 +55,22 @@ defineProps<{
                     v-focus
                     :tabindex="1"
                     autocomplete="email"
-                    placeholder="email@example.com"
+                    placeholder="nama@email.com"
+                    class="h-12 rounded-xl border-ink/12 bg-cream/40"
                 />
                 <InputError :message="errors.email" />
             </div>
 
             <div class="grid gap-2">
-                <div class="flex items-center justify-between">
-                    <Label for="password">Password</Label>
+                <div class="flex items-center justify-between gap-3">
+                    <Label for="password" class="text-[13px] font-medium text-ink/75">Kata sandi</Label>
                     <TextLink
                         v-if="canResetPassword"
                         :href="request()"
-                        class="text-sm"
+                        class="text-[12px] text-forest no-underline hover:underline"
                         :tabindex="5"
                     >
-                        Forgot your password?
+                        Lupa kata sandi?
                     </TextLink>
                 </div>
                 <PasswordInput
@@ -78,33 +79,32 @@ defineProps<{
                     required
                     :tabindex="2"
                     autocomplete="current-password"
-                    placeholder="Password"
+                    placeholder="Masukkan kata sandi"
+                    class="h-12 rounded-xl border-ink/12 bg-cream/40"
                 />
                 <InputError :message="errors.password" />
             </div>
 
-            <div class="flex items-center justify-between">
-                <Label for="remember" class="flex items-center space-x-3">
-                    <Checkbox id="remember" name="remember" :tabindex="3" />
-                    <span>Remember me</span>
-                </Label>
-            </div>
+            <Label for="remember" class="flex w-fit cursor-pointer items-center gap-2.5 text-[13px] text-ink/60">
+                <Checkbox id="remember" name="remember" :tabindex="3" class="rounded-[5px]" />
+                <span>Ingat saya</span>
+            </Label>
 
             <Button
                 type="submit"
-                class="mt-4 w-full"
+                class="mt-1 h-12 w-full rounded-full bg-forest text-[14px] font-medium text-cream hover:bg-forest-light"
                 :tabindex="4"
                 :disabled="processing"
                 data-test="login-button"
             >
                 <Spinner v-if="processing" />
-                Log in
+                Masuk
             </Button>
         </div>
 
-        <div class="text-center text-sm text-muted-foreground">
-            Don't have an account?
-            <TextLink :href="register()" :tabindex="5">Sign up</TextLink>
-        </div>
+        <p class="text-center text-[13px] text-ink/50">
+            Belum punya akun?
+            <TextLink :href="register()" :tabindex="5" class="font-medium text-forest no-underline hover:underline">Daftar sekarang</TextLink>
+        </p>
     </Form>
 </template>

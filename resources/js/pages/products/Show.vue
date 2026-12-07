@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import {
     ArrowLeft,
     ArrowRight,
@@ -13,18 +13,22 @@ import {
     Star,
     Truck,
 } from '@lucide/vue';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import ProductCard from '@/components/public/ProductCard.vue';
-import { formatNumber, formatRupiah, initials } from '@/lib/format';
+import { formatDate, formatNumber, formatRupiah, initials } from '@/lib/format';
+import { favorite } from '@/routes/products';
+import { store as storeReview } from '@/routes/products/reviews';
 import { index as productsIndex } from '@/routes/products';
 import { show as sellerShow } from '@/routes/sellers';
 import type { Product } from '@/types';
 
 const props = defineProps<{
-    product: Product;
+    product: Product & { reviews?: Array<{ id: number; rating: number; body: string; created_at: string; user: { id: number; name: string } }> };
     related: Product[];
     fromSeller: Product[];
     whatsappUrl: string;
+    isFavorited: boolean;
+    canReview: boolean;
 }>();
 
 const paragraphs = computed(() =>
@@ -45,10 +49,33 @@ const discount = computed(() => {
 });
 
 const ratingValue = computed(() => Number(props.product.rating));
+const fav = ref(props.isFavorited);
+const savingFav = ref(false);
+
+const reviewForm = useForm({
+    rating: 5,
+    body: '',
+});
+
+function toggleFavorite(): void {
+    savingFav.value = true;
+    router.post(favorite.url({ product: props.product.id }), {}, {
+        preserveScroll: true,
+        onSuccess: () => { fav.value = !fav.value; },
+        onFinish: () => { savingFav.value = false; },
+    });
+}
+
+function submitReview(): void {
+    reviewForm.post(storeReview.url({ product: props.product.id }), {
+        preserveScroll: true,
+        onSuccess: () => reviewForm.reset('body'),
+    });
+}
 </script>
 
 <template>
-    <Head :title="`${product.name} — ${product.seller.name}`" />
+    <Head :title="`${product.name}  ${product.seller.name}`" />
 
     <section class="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:py-12">
         <nav class="flex flex-wrap items-center gap-2 text-[11px] text-ink/45">
@@ -192,11 +219,23 @@ const ratingValue = computed(() => Number(props.product.rating));
                             <MessageCircle class="size-4" />
                             Tanya via WhatsApp
                         </a>
+                        <button
+                            type="button"
+                            class="inline-flex h-12 items-center justify-center gap-2 rounded-full border px-5 text-[13.5px] font-medium transition"
+                            :class="fav ? 'border-terracotta/30 bg-terracotta/10 text-terracotta' : 'border-ink/15 text-ink/70 hover:border-terracotta/30 hover:text-terracotta'"
+                            :disabled="savingFav"
+                            @click="toggleFavorite"
+                        >
+                            <Heart class="size-4" :class="fav ? 'fill-current' : ''" />
+                            {{ fav ? 'Disimpan' : 'Simpan favorit' }}
+                        </button>
+                    </div>
+                    <div class="mt-2.5">
                         <Link
                             :href="sellerShow(product.seller.slug)"
-                            class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ink/15 px-5 text-[13.5px] font-medium text-ink/70 transition hover:border-forest/40 hover:text-forest"
+                            class="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink/55 transition hover:text-forest"
                         >
-                            Kunjungi UMKM
+                            Kunjungi UMKM {{ product.seller.name }}
                             <ArrowRight class="size-4" />
                         </Link>
                     </div>
@@ -254,6 +293,59 @@ const ratingValue = computed(() => Number(props.product.rating));
                         <BadgeCheck class="size-3.5 text-forest" />
                         Penjual terverifikasi
                     </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-t border-ink/8 bg-white/35">
+        <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+            <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+                <div>
+                    <p class="text-[11px] tracking-[0.16em] text-terracotta uppercase">Ulasan pembeli</p>
+                    <h2 class="mt-2 font-display text-[clamp(1.8rem,3vw,2.5rem)] leading-tight tracking-tight">Apa kata mereka</h2>
+                    <p class="mt-3 text-[14px] leading-relaxed text-ink/55">Ulasan membantu UMKM tumbuh dan membantu pembeli lain memilih dengan yakin.</p>
+
+                    <form v-if="canReview" class="mt-6 space-y-4 rounded-[24px] border border-ink/8 bg-cream/50 p-5" @submit.prevent="submitReview">
+                        <div>
+                            <label class="text-[12px] font-medium text-ink/70">Rating</label>
+                            <div class="mt-2 flex gap-2">
+                                <button v-for="n in 5" :key="n" type="button" class="grid size-10 place-items-center rounded-full border transition" :class="reviewForm.rating >= n ? 'border-turmeric bg-turmeric/15 text-turmeric' : 'border-ink/10 text-ink/25 hover:border-turmeric/40'" @click="reviewForm.rating = n">
+                                    <Star class="size-4" :class="reviewForm.rating >= n ? 'fill-current' : ''" />
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="review-body" class="text-[12px] font-medium text-ink/70">Ulasan kamu</label>
+                            <textarea id="review-body" v-model="reviewForm.body" rows="4" class="mt-2 w-full rounded-xl border border-ink/12 bg-white/70 px-4 py-3 text-sm outline-none focus:border-forest/40" placeholder="Ceritakan pengalamanmu dengan produk ini..."></textarea>
+                            <p v-if="reviewForm.errors.body" class="mt-1 text-[12px] text-terracotta">{{ reviewForm.errors.body }}</p>
+                        </div>
+                        <button type="submit" :disabled="reviewForm.processing" class="inline-flex h-11 items-center rounded-full bg-forest px-5 text-[13px] font-medium text-cream hover:bg-forest-light disabled:opacity-60">Kirim ulasan</button>
+                    </form>
+                    <div v-else class="mt-6 rounded-[24px] border border-ink/8 bg-cream/50 p-5 text-[13px] text-ink/60">
+                        <Link href="/login" class="font-medium text-forest underline decoration-forest/30 underline-offset-4">Masuk</Link> untuk menulis ulasan.
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div v-if="product.reviews?.length" v-for="review in product.reviews" :key="review.id" class="rounded-[20px] border border-ink/8 bg-white/70 p-5">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="grid size-9 place-items-center rounded-full bg-forest font-display text-sm text-cream">{{ initials(review.user?.name || 'U') }}</span>
+                                <div>
+                                    <p class="text-[13px] font-semibold text-[#1f2a23]">{{ review.user?.name || 'Pengguna' }}</p>
+                                    <p class="text-[11px] text-ink/45">{{ formatDate(review.created_at) }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-0.5 text-turmeric">
+                                <Star v-for="n in 5" :key="n" class="size-3.5" :class="n <= review.rating ? 'fill-current' : 'text-ink/15'" />
+                            </div>
+                        </div>
+                        <p class="mt-3 text-[13.5px] leading-relaxed text-ink/62">{{ review.body }}</p>
+                    </div>
+                    <div v-else class="rounded-[20px] border border-dashed border-ink/12 bg-cream/40 p-8 text-center text-[13px] text-ink/50">
+                        Belum ada ulasan. Jadilah yang pertama berbagi pengalaman.
+                    </div>
                 </div>
             </div>
         </div>

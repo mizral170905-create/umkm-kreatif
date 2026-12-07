@@ -8,15 +8,19 @@ import {
     Heart,
     Link2,
     MessageCircle,
+    Pencil,
     PenLine,
     Quote,
     Share2,
+    Trash2,
 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import IdeaCard from '@/components/public/IdeaCard.vue';
 import { formatDate, formatNumber, initials } from '@/lib/format';
 import {
     create as ideasCreate,
+    destroy as ideasDestroy,
+    edit as ideasEdit,
     index as ideasIndex,
     like as ideaLike,
     show as ideaShow,
@@ -28,6 +32,7 @@ const props = defineProps<{
     paragraphs: string[];
     related: Idea[];
     isLiked: boolean;
+    canManage?: boolean;
 }>();
 
 const copied = ref(false);
@@ -60,6 +65,14 @@ async function copyLink(): Promise<void> {
     } catch {
         copied.value = false;
     }
+}
+
+function deleteIdea(): void {
+    if (!confirm('Hapus ide ini? Tindakan ini tidak bisa dibatalkan.')) {
+        return;
+    }
+
+    router.delete(ideasDestroy.url(props.idea.slug));
 }
 
 const whatsappShare = computed(
@@ -199,15 +212,34 @@ const whatsappShare = computed(
                                 {{ copied ? 'Tautan disalin' : 'Salin tautan' }}
                             </button>
                         </div>
-                        <a
-                            :href="whatsappShare"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink/50 transition hover:text-forest"
-                        >
-                            <Share2 class="size-4" />
-                            Bagikan
-                        </a>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div v-if="canManage" class="flex items-center gap-2">
+                                <Link
+                                    :href="ideasEdit(idea.slug)"
+                                    class="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-3.5 text-[12px] font-medium text-ink/65 transition hover:border-forest/40 hover:text-forest"
+                                >
+                                    <Pencil class="size-3.5" />
+                                    Edit
+                                </Link>
+                                <button
+                                    type="button"
+                                    class="inline-flex h-9 items-center gap-1.5 rounded-full border border-terracotta/20 px-3.5 text-[12px] font-medium text-terracotta transition hover:bg-terracotta/5"
+                                    @click="deleteIdea"
+                                >
+                                    <Trash2 class="size-3.5" />
+                                    Hapus
+                                </button>
+                            </div>
+                            <a
+                                :href="whatsappShare"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink/50 transition hover:text-forest"
+                            >
+                                <Share2 class="size-4" />
+                                Bagikan
+                            </a>
+                        </div>
                     </div>
 
                     <Link

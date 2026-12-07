@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -38,11 +39,28 @@ class ProductController extends Controller
     }
 
     /**
+     * Toggle a favorite for the authenticated user.
+     */
+    public function favorite(Request $request, Product $product): RedirectResponse
+    {
+        $user = $request->user();
+
+        $detached = $user->favoriteProducts()->detach([$product->id])->count() > 0;
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => $detached ? 'Produk dihapus dari favorit.' : 'Produk disimpan ke favorit.',
+        ]);
+
+        return back();
+    }
+
+    /**
      * Show a single product with its seller and related products.
      */
-    public function show(Product $product): Response
+    public function show(Request $request, Product $product): Response
     {
-        $product->load(['seller', 'category']);
+        $product->load(['seller', 'category', 'reviews.user']);
 
         $related = Product::query()
             ->with(['seller', 'category'])
@@ -60,6 +78,8 @@ class ProductController extends Controller
             ->take(3)
             ->get();
 
+        $user = $request->user();
+
         return Inertia::render('products/Show', [
             'product' => $product,
             'related' => $related,
@@ -67,6 +87,8 @@ class ProductController extends Controller
             'whatsappUrl' => $product->seller->whatsappUrl(
                 "Halo {$product->seller->name}, saya tertarik dengan {$product->name} di UMKM Kreatif."
             ),
+            'isFavorited' => $user ? $user->favoriteProducts()->where('product_id', $product->id)->exists() : false,
+            'canReview' => (bool) $user,
         ]);
     }
 }

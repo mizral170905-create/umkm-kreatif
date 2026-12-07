@@ -4,13 +4,12 @@ import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { logout } from '@/routes';
-import { send } from '@/routes/verification';
+const send = { form: () => ({ action: '/email/verification-notification', method: 'post' as const }) };
 
 defineOptions({
     layout: {
-        title: 'Email verification',
-        description:
-            'Please verify your email address by clicking on the link we just emailed to you.',
+        title: 'Verifikasi email kamu',
+        description: 'Kami sudah mengirim tautan verifikasi. Klik tautan di email untuk mengaktifkan akunmu.',
     },
 });
 
@@ -20,28 +19,23 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Email verification" />
+    <Head title="Verifikasi email" />
 
     <div
         v-if="status === 'verification-link-sent'"
-        class="mb-4 text-center text-sm font-medium text-green-600"
+        class="mb-5 rounded-2xl border border-forest/12 bg-forest/[0.04] px-4 py-3 text-center text-[13px] font-medium text-forest"
     >
-        A new verification link has been sent to the email address you provided
-        during registration.
+        Tautan verifikasi baru sudah dikirim ke alamat email yang kamu daftarkan.
     </div>
 
-    <Form
-        v-bind="send.form()"
-        class="space-y-6 text-center"
-        v-slot="{ processing }"
-    >
-        <Button :disabled="processing" variant="secondary">
+    <Form v-bind="send.form()" class="space-y-5 text-center" v-slot="{ processing }">
+        <Button :disabled="processing" class="h-12 w-full rounded-full bg-forest text-[14px] font-medium text-cream hover:bg-forest-light">
             <Spinner v-if="processing" />
-            Resend verification email
+            Kirim ulang email verifikasi
         </Button>
 
-        <TextLink :href="logout()" as="button" class="mx-auto block text-sm">
-            Log out
+        <TextLink :href="logout()" as="button" class="mx-auto block text-[13px] text-ink/50 no-underline hover:text-forest hover:underline">
+            Keluar
         </TextLink>
     </Form>
 </template>

@@ -2,10 +2,8 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Idea;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class IdeaRequest extends FormRequest
 {
@@ -29,7 +27,9 @@ class IdeaRequest extends FormRequest
             'topic' => ['required', 'string', 'max:40'],
             'excerpt' => ['required', 'string', 'min:20', 'max:300'],
             'content' => ['required', 'string', 'min:200', 'max:20000'],
-            'cover' => ['required', 'string', Rule::in(Idea::COVER_PRESETS)],
+            'cover' => ['nullable', 'string', 'max:500'],
+            'cover_url' => ['nullable', 'string', 'max:500'],
+            'cover_upload' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,svg', 'max:3072'],
         ];
     }
 
@@ -46,8 +46,9 @@ class IdeaRequest extends FormRequest
             'excerpt.min' => 'Ringkasan minimal 20 karakter.',
             'content.required' => 'Isi ide belum ditulis.',
             'content.min' => 'Isi ide minimal 200 karakter agar bermanfaat bagi pembaca.',
-            'cover.required' => 'Pilih sampul untuk ide kamu.',
-            'cover.in' => 'Sampul yang dipilih tidak tersedia.',
+            'cover_upload.image' => 'Sampul harus berupa gambar (JPG, PNG, WebP, atau SVG).',
+            'cover_upload.max' => 'Ukuran sampul maksimal 3 MB.',
+            'cover_upload.mimes' => 'Format sampul harus JPG, PNG, WebP, atau SVG.',
         ];
     }
 }

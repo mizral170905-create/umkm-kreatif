@@ -44,20 +44,24 @@ test('an idea submission requires complete valid content', function () {
         ->assertSessionHasErrors([
             'title' => 'Judul ide wajib diisi.',
             'content' => 'Isi ide belum ditulis.',
-            'cover' => 'Pilih sampul untuk ide kamu.',
         ]);
 });
 
-test('an idea submission rejects a cover outside the presets', function () {
-    $this->actingAs(User::factory()->create())
-        ->post(route('ideas.store'), [
-            'title' => 'Menjaga Kualitas Kopi Rumahan',
-            'topic' => 'Bisnis',
-            'excerpt' => 'Kualitas kopi rumahan ditentukan oleh konsistensi dari panen sampai penyeduhan.',
-            'content' => str_repeat('Konsistensi adalah kunci usaha kopi rumahan. ', 10),
-            'cover' => '/images/tidak-ada.svg',
-        ])
-        ->assertSessionHasErrors(['cover' => 'Sampul yang dipilih tidak tersedia.']);
+test('an idea submission can use a custom cover url', function () {
+    $user = User::factory()->create(['name' => 'Sari Wulandari']);
+
+    $response = $this->actingAs($user)->post(route('ideas.store'), [
+        'title' => 'Menjaga Kualitas Kopi Rumahan',
+        'topic' => 'Bisnis',
+        'excerpt' => 'Kualitas kopi rumahan ditentukan oleh konsistensi dari panen sampai penyeduhan.',
+        'content' => str_repeat('Konsistensi adalah kunci usaha kopi rumahan. ', 10),
+        'cover_url' => 'https://example.com/cover.jpg',
+    ]);
+
+    $idea = Idea::query()->firstOrFail();
+
+    $response->assertRedirect(route('ideas.show', $idea));
+    expect($idea->cover)->toBe('https://example.com/cover.jpg');
 });
 
 test('an authenticated member can publish an idea', function () {

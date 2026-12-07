@@ -7,6 +7,7 @@ use App\Models\Idea;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -74,6 +75,7 @@ class IdeaController extends Controller
             'paragraphs' => $idea->paragraphs(),
             'related' => $related,
             'isLiked' => in_array($idea->id, $likedIds, true),
+            'canManage' => $request->user() && $request->user()->id === $idea->user_id,
         ]);
     }
 
@@ -97,9 +99,13 @@ class IdeaController extends Controller
         $user = $request->user();
 
         $idea = Idea::create([
-            ...$validated,
             'user_id' => $user->id,
+            'title' => $validated['title'],
             'slug' => $this->uniqueSlug($validated['title']),
+            'topic' => $validated['topic'],
+            'excerpt' => $validated['excerpt'],
+            'content' => $validated['content'],
+            'cover' => $this->resolveCover($request),
             'author_name' => $user->name,
             'author_role' => 'Anggota komunitas',
             'read_minutes' => max(1, (int) ceil(str_word_count($validated['content']) / 200)),
@@ -112,6 +118,63 @@ class IdeaController extends Controller
         ]);
 
         return to_route('ideas.show', $idea);
+    }
+
+    /**
+     * Show the edit form for an idea owned by the current user.
+     */
+    public function edit(Request $request, Idea $idea): Response
+    {
+        $this->authorizeOwner($request, $idea);
+
+        return Inertia::render('ideas/Edit', [
+            'idea' => $idea,
+            'topics' => Idea::query()->published()->distinct()->orderBy('topic')->pluck('topic'),
+            'covers' => Idea::COVER_PRESETS,
+        ]);
+    }
+
+    /**
+     * Update an idea owned by the current user.
+     */
+    public function update(IdeaRequest $request, Idea $idea): RedirectResponse
+    {
+        $this->authorizeOwner($request, $idea);
+        $validated = $request->validated();
+
+        $idea->update([
+            'title' => $validated['title'],
+            'slug' => $idea->title === $validated['title'] ? $idea->slug : $this->uniqueSlug($validated['title'], $idea->id),
+            'topic' => $validated['topic'],
+            'excerpt' => $validated['excerpt'],
+            'content' => $validated['content'],
+            'cover' => $this->resolveCover($request, $idea),
+            'read_minutes' => max(1, (int) ceil(str_word_count($validated['content']) / 200)),
+        ]);
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => 'Ide berhasil diperbarui.',
+        ]);
+
+        return to_route('ideas.show', $idea);
+    }
+
+    /**
+     * Delete an idea owned by the current user.
+     */
+    public function destroy(Request $request, Idea $idea): RedirectResponse
+    {
+        $this->authorizeOwner($request, $idea);
+        $this->deleteStoredCover($idea->cover);
+        $idea->delete();
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => 'Ide berhasil dihapus.',
+        ]);
+
+        return to_route('ideas.index');
     }
 
     /**
@@ -136,13 +199,40 @@ class IdeaController extends Controller
         return back();
     }
 
-    private function uniqueSlug(string $title): string
+    private function authorizeOwner(Request $request, Idea $idea): void
+    {
+        abort_unless($request->user() && $request->user()->id === $idea->user_id, 403);
+    }
+
+    private function resolveCover(Request $request, ?Idea $idea = null): string
+    {
+        if ($request->hasFile('cover_upload')) {
+            if ($idea) {
+                $this->deleteStoredCover($idea->cover);
+            }
+
+            return '/storage/'.$request->file('cover_upload')->store('ideas', 'public');
+        }
+
+        $url = trim((string) ($request->input('cover_url') ?: $request->input('cover') ?: ''));
+
+        return $url !== '' ? $url : ($idea?->cover ?? Idea::COVER_PRESETS[0]);
+    }
+
+    private function deleteStoredCover(?string $path): void
+    {
+        if (is_string($path) && str_starts_with($path, '/storage/ideas/')) {
+            Storage::disk('public')->delete(str_replace('/storage/', '', $path));
+        }
+    }
+
+    private function uniqueSlug(string $title, ?int $ignoreId = null): string
     {
         $slug = Str::slug($title);
         $original = $slug;
         $suffix = 2;
 
-        while (Idea::query()->where('slug', $slug)->exists()) {
+        while (Idea::query()->where('slug', $slug)->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))->exists()) {
             $slug = "{$original}-{$suffix}";
             $suffix++;
         }

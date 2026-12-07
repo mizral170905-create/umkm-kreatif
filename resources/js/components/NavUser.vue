@@ -28,15 +28,15 @@ const { isMobile, state } = useSidebar();
                 <DropdownMenuTrigger as-child>
                     <SidebarMenuButton
                         size="lg"
-                        class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                        class="rounded-2xl border border-sidebar-border/70 bg-white/60 px-3 py-2.5 shadow-[0_6px_18px_-16px_rgba(23,37,29,0.35)] transition hover:bg-white data-[state=open]:bg-white data-[state=open]:text-sidebar-accent-foreground"
                         data-test="sidebar-menu-button"
                     >
-                        <UserInfo :user="user" />
-                        <ChevronsUpDown class="ml-auto size-4" />
+                        <UserInfo :user="user" :show-email="true" />
+                        <ChevronsUpDown class="ml-auto size-4 text-sidebar-foreground/45" />
                     </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
-                    class="w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+                    class="w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-xl"
                     :side="
                         isMobile
                             ? 'bottom'
@@ -45,7 +45,7 @@ const { isMobile, state } = useSidebar();
                               : 'bottom'
                     "
                     align="end"
-                    :side-offset="4"
+                    :side-offset="6"
                 >
                     <UserMenuContent :user="user" />
                 </DropdownMenuContent>

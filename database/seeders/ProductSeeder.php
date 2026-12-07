@@ -194,7 +194,7 @@ class ProductSeeder extends Seeder
                 'compare_price' => 360000,
                 'unit' => 'pcs',
                 'description' => "Gelang perak 925 dengan ukiran motif parang yang ditatah tangan oleh perajin Kotagede. Lebar 8 mm, bisa disesuaikan ukurannya saat pemesanan.\n\nSetiap gelang diberi sertifikat keaslian dan kotak penyimpanan kain. Perak akan memudar secara alami; bersihkan dengan kain perak atau pasta gigi lembut bila ingin kembali mengkilap.\n\nKarena ukiran dibuat manual, detail tiap gelang sedikit berbeda, menjadikannya perhiasan yang benar-benar personal.",
-                'image' => '/images/product-silver-bracelet-2.jpg',
+                'image' => '/images/product-silver-bracelet-7.jpg',
                 'rating' => 4.9,
                 'reviews_count' => 29,
                 'sold_count' => 61,
